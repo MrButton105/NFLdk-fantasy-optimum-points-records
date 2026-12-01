@@ -4,8 +4,8 @@ on:
   schedule:
     # GitHub cron uses UTC: 08:00 UTC = 09:00 Copenhagen in winter;
     # 13:00 UTC = 14:00 Copenhagen in winter.
-    - cron: "0 8 * * 2"
-    - cron: "0 13 * * 4"
+    - cron: "17 8 * * 2"
+    - cron: "17 13 * * 4"
   push:
     paths:
       - ".github/workflows/update-data.yml"
