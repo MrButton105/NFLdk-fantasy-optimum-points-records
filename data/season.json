@@ -1,7 +1,7 @@
 {
   "leagueId": 183611,
   "season": 2026,
-  "updatedAt": "2026-12-04T08:17:56.326Z",
+  "updatedAt": "2026-12-08T10:52:48.408Z",
   "weeks": [
     {
       "week": 1,
@@ -1154,136 +1154,232 @@
           }
         }
       ]
+    },
+    {
+      "week": 13,
+      "matchups": [
+        {
+          "id": "58588681",
+          "away": {
+            "id": "1246046",
+            "name": "Gurley Gris",
+            "optimum": 135.06
+          },
+          "home": {
+            "id": "1246100",
+            "name": "Baymodo",
+            "optimum": 84.86
+          }
+        },
+        {
+          "id": "58588680",
+          "away": {
+            "id": "1246072",
+            "name": "Bryce Up Son",
+            "optimum": 143.56
+          },
+          "home": {
+            "id": "1246041",
+            "name": "Team Joe",
+            "optimum": 58.4
+          }
+        },
+        {
+          "id": "58588686",
+          "away": {
+            "id": "1246104",
+            "name": "Cooper's Kupp Noodles",
+            "optimum": 110.7
+          },
+          "home": {
+            "id": "1247425",
+            "name": "Golden Receivers",
+            "optimum": 100.6
+          }
+        },
+        {
+          "id": "58588685",
+          "away": {
+            "id": "1246200",
+            "name": "Winning Easley",
+            "optimum": 103.94
+          },
+          "home": {
+            "id": "1247227",
+            "name": "nix pille",
+            "optimum": 108.28
+          }
+        },
+        {
+          "id": "58588684",
+          "away": {
+            "id": "1246209",
+            "name": "Urban Legend",
+            "optimum": 138.12
+          },
+          "home": {
+            "id": "1247176",
+            "name": "Everybody sucks!",
+            "optimum": 183.56
+          }
+        },
+        {
+          "id": "58588683",
+          "away": {
+            "id": "1246991",
+            "name": "Daejon’t Love me like MrButton do",
+            "optimum": 78.52
+          },
+          "home": {
+            "id": "1247165",
+            "name": "Beating my Woodhead",
+            "optimum": 117.56
+          }
+        },
+        {
+          "id": "58588682",
+          "away": {
+            "id": "1247160",
+            "name": "The Mullet Mafia",
+            "optimum": 122.38
+          },
+          "home": {
+            "id": "1247161",
+            "name": "Bumblebeelievers",
+            "optimum": 110.1
+          }
+        }
+      ]
     }
   ],
   "fleaflickerStandings": {
-    "updatedAt": "2026-12-04T08:17:56.832Z",
+    "updatedAt": "2026-12-08T10:52:48.600Z",
     "teams": [
       {
         "id": "1246046",
         "name": "Gurley Gris",
         "rank": 1,
-        "wins": 11,
+        "wins": 12,
         "losses": 1,
         "ties": 0,
-        "pointsFor": 1523.76
+        "pointsFor": 1631.18
       },
       {
         "id": "1246200",
         "name": "Winning Easley",
         "rank": 2,
         "wins": 9,
-        "losses": 3,
+        "losses": 4,
         "ties": 0,
-        "pointsFor": 1656.64
-      },
-      {
-        "id": "1246100",
-        "name": "Baymodo",
-        "rank": 3,
-        "wins": 9,
-        "losses": 3,
-        "ties": 0,
-        "pointsFor": 1446.04
+        "pointsFor": 1737.54
       },
       {
         "id": "1247176",
         "name": "Everybody sucks!",
-        "rank": 4,
-        "wins": 8,
+        "rank": 3,
+        "wins": 9,
         "losses": 4,
         "ties": 0,
-        "pointsFor": 1442.58
+        "pointsFor": 1607.3
+      },
+      {
+        "id": "1246100",
+        "name": "Baymodo",
+        "rank": 4,
+        "wins": 9,
+        "losses": 4,
+        "ties": 0,
+        "pointsFor": 1519.28
       },
       {
         "id": "1247160",
         "name": "The Mullet Mafia",
         "rank": 5,
         "wins": 8,
-        "losses": 4,
+        "losses": 5,
         "ties": 0,
-        "pointsFor": 1380.8
+        "pointsFor": 1460.92
       },
       {
         "id": "1247227",
         "name": "nix pille",
         "rank": 6,
-        "wins": 7,
+        "wins": 8,
         "losses": 5,
         "ties": 0,
-        "pointsFor": 1248
+        "pointsFor": 1341.48
       },
       {
         "id": "1246072",
         "name": "Bryce Up Son",
         "rank": 7,
-        "wins": 6,
+        "wins": 7,
         "losses": 6,
         "ties": 0,
-        "pointsFor": 1304.38
+        "pointsFor": 1403.48
       },
       {
         "id": "1247161",
         "name": "Bumblebeelievers",
         "rank": 8,
-        "wins": 6,
+        "wins": 7,
         "losses": 6,
         "ties": 0,
-        "pointsFor": 1240.22
+        "pointsFor": 1328.26
       },
       {
         "id": "1247425",
         "name": "Golden Receivers",
         "rank": 9,
         "wins": 5,
-        "losses": 7,
-        "ties": 0,
-        "pointsFor": 1080.02
-      },
-      {
-        "id": "1246209",
-        "name": "Urban Legend",
-        "rank": 10,
-        "wins": 4,
         "losses": 8,
         "ties": 0,
-        "pointsFor": 1060.08
-      },
-      {
-        "id": "1246041",
-        "name": "Team Joe",
-        "rank": 11,
-        "wins": 4,
-        "losses": 8,
-        "ties": 0,
-        "pointsFor": 1017.92
+        "pointsFor": 1139.22
       },
       {
         "id": "1247165",
         "name": "Beating my Woodhead",
-        "rank": 12,
-        "wins": 3,
+        "rank": 10,
+        "wins": 4,
         "losses": 9,
         "ties": 0,
-        "pointsFor": 1168.96
+        "pointsFor": 1269.62
       },
       {
         "id": "1246104",
         "name": "Cooper's Kupp Noodles",
-        "rank": 13,
-        "wins": 3,
+        "rank": 11,
+        "wins": 4,
         "losses": 9,
         "ties": 0,
-        "pointsFor": 1163.86
+        "pointsFor": 1261.66
+      },
+      {
+        "id": "1246209",
+        "name": "Urban Legend",
+        "rank": 12,
+        "wins": 4,
+        "losses": 9,
+        "ties": 0,
+        "pointsFor": 1174.88
+      },
+      {
+        "id": "1246041",
+        "name": "Team Joe",
+        "rank": 13,
+        "wins": 4,
+        "losses": 9,
+        "ties": 0,
+        "pointsFor": 1070.02
       },
       {
         "id": "1246991",
         "name": "Daejon’t Love me like MrButton do",
         "rank": 14,
         "wins": 1,
-        "losses": 11,
+        "losses": 12,
         "ties": 0,
-        "pointsFor": 832.86
+        "pointsFor": 881.58
       }
     ]
   }
