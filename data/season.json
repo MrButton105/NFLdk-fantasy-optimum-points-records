@@ -1,7 +1,7 @@
 {
   "leagueId": 183611,
   "season": 2026,
-  "updatedAt": "2026-12-08T10:52:48.408Z",
+  "updatedAt": "2026-12-08T20:31:36.522Z",
   "weeks": [
     {
       "week": 1,
@@ -1202,7 +1202,7 @@
           "away": {
             "id": "1246200",
             "name": "Winning Easley",
-            "optimum": 103.94
+            "optimum": 103.939995
           },
           "home": {
             "id": "1247227",
@@ -1253,7 +1253,7 @@
     }
   ],
   "fleaflickerStandings": {
-    "updatedAt": "2026-12-08T10:52:48.600Z",
+    "updatedAt": "2026-12-08T20:31:36.722Z",
     "teams": [
       {
         "id": "1246046",
