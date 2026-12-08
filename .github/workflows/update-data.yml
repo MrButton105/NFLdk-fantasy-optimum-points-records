@@ -2,8 +2,8 @@ name: Update Optimum Points Data
 
 on:
   schedule:
-    # GitHub cron uses UTC: 08:00 UTC = 09:00 Copenhagen in winter;
-    # 13:00 UTC = 14:00 Copenhagen in winter.
+    # GitHub cron uses UTC: 08:17 UTC = 09:17 Copenhagen in winter;
+    # 13:17 UTC = 14:17 Copenhagen in winter.
     - cron: "17 8 * * 2"
     - cron: "17 13 * * 4"
   push:
