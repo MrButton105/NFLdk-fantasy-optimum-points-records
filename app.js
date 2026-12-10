@@ -195,6 +195,79 @@ function renderMatchups(selectedWeek) {
   `;
 }
 
+
+/* Conservative mathematical guarantees: unknown future scores/tiebreakers
+   may go either way. Never mark a team based on projected rank alone. */
+function getDraftStatus(fleaTeams, optimumById, latestWeek) {
+  const eliminated = new Map(), clinched = new Map();
+  if (fleaTeams.length !== 14 || optimumById.size !== 14 ||
+      !Number.isInteger(latestWeek) || latestWeek < 1 || latestWeek > 14 ||
+      !fleaTeams.every(t => t.wins + t.losses + t.ties === latestWeek) ||
+      !fleaTeams.every(t => {
+        const o = optimumById.get(String(t.id));
+        return o && o.wins + o.losses + o.ties === latestWeek;
+      })) return { eliminated, clinched };
+  const remaining = 14 - latestWeek;
+  if (remaining === 0) {
+    const bottom = fleaTeams.filter(t => t.rank > 6);
+    if (bottom.length !== 8 || new Set(fleaTeams.map(t => t.rank)).size !== 14)
+      return { eliminated, clinched };
+    bottom.sort((a,b) => optimumById.get(String(b.id)).optimumRank -
+                        optimumById.get(String(a.id)).optimumRank);
+    bottom.forEach((t,i) => {
+      eliminated.set(String(t.id), "Eliminated: finished #" + t.rank + " in the final Fleaflicker standings, outside the six playoff places.");
+      clinched.set(String(t.id), {pick:i+1, reason:"Clinched draft pick " + (i+1) + ": regular season complete; final non-playoff Optimum Points Record order."});
+    });
+    return { eliminated, clinched };
+  }
+  const realMin = t => t.wins + t.ties / 2;
+  const realMax = t => realMin(t) + remaining;
+  // Enumerate all six-team playoff sets not ruled out by record bounds.
+  // This includes impossible combinations on purpose: ignoring schedule
+  // dependencies and unknown tiebreakers can only withhold a guarantee.
+  const possibleBottom = [];
+  function visit(i, top, bottom) {
+    if (top.length > 6 || bottom.length > 8) return;
+    if (i === fleaTeams.length) {
+      if (top.length === 6 && bottom.length === 8 &&
+          Math.min(...top.map(realMax)) >= Math.max(...bottom.map(realMin)))
+        possibleBottom.push(bottom);
+      return;
+    }
+    visit(i+1, [...top,fleaTeams[i]], bottom);
+    visit(i+1, top, [...bottom,fleaTeams[i]]);
+  }
+  visit(0, [], []);
+  if (!possibleBottom.length) return { eliminated, clinched };
+  for (const team of fleaTeams) {
+    const id = String(team.id);
+    if (!possibleBottom.every(group => group.includes(team))) continue;
+    const ahead = fleaTeams.filter(t => t !== team && realMin(t) > realMax(team)).length;
+    eliminated.set(id, "Eliminated: even winning all " + remaining +
+      " remaining game(s), at least " + ahead + " teams finish with a strictly better Fleaflicker record.");
+    const own = optimumById.get(id);
+    let low = 8, high = 1;
+    for (const group of possibleBottom) {
+      const others = group.filter(t => t !== team).map(t => optimumById.get(String(t.id)));
+      const minPick = 1 + others.filter(o => o.wins + remaining < own.wins).length;
+      const maxPick = 1 + others.filter(o => o.wins <= own.wins + remaining).length;
+      low = Math.min(low, minPick);
+      high = Math.max(high, maxPick);
+    }
+    if (low === high) clinched.set(id, {
+      pick:low, reason:"Clinched draft pick " + low +
+        ": every possible remaining record and unresolved tiebreaker leaves this team at pick " + low + "."
+    });
+  }
+  return { eliminated, clinched };
+}
+
+function draftMarker(symbol, reason) {
+  return reason ? '<span class="draft-marker draft-marker-' + symbol +
+    '" tabindex="0" title="' + escapeHTML(reason) + '" aria-label="' +
+    escapeHTML(reason) + '">' + symbol + '</span>' : "";
+}
+
 function renderDraftOrder() {
   const leagueStandings = seasonData.fleaflickerStandings;
   const fleaTeams = leagueStandings?.teams;
@@ -218,6 +291,8 @@ function renderDraftOrder() {
       { ...team, optimumRank: index + 1 }
     ])
   );
+
+  const { eliminated, clinched } = getDraftStatus(fleaTeams, optimumById, latestAvailableWeek);
 
   // Fleaflicker ranks 1–6 are playoff teams; their draft positions are decided in the playoffs.
   const playoffTeams = fleaTeams
@@ -253,6 +328,7 @@ function renderDraftOrder() {
   draftOrderElement.innerHTML = `
     <div class="draft-order-heading">
       <h3>Projected draft order</h3>
+      <p class="data-note draft-marker-legend"><span class="draft-marker draft-marker-x">x</span> Clinched draft pick &nbsp; <span class="draft-marker draft-marker-z">z</span> Eliminated from playoff contention</p>
       <p class="playoff-explanation">The eight teams outside the Fleaflicker playoff places receive Picks 1–8, ordered by Optimum Points Record. The worst record receives Pick 1; total Optimum Points For is the tiebreaker.</p>
     </div>
     <div class="table-wrap">
@@ -268,8 +344,8 @@ function renderDraftOrder() {
         <tbody>
           ${nonPlayoffTeams.map((team, index) => `
             <tr>
-              <td class="pick-number">${index + 1}</td>
-              <td class="draft-team">${escapeHTML(team.name)}</td>
+              <td class="pick-number">${index + 1}${clinched.get(String(team.id))?.pick === index + 1 ? draftMarker("x", clinched.get(String(team.id)).reason) : ""}</td>
+              <td class="draft-team">${escapeHTML(team.name)}${draftMarker("z", eliminated.get(String(team.id)))}</td>
               <td>${team.optimum
                 ? `${team.optimum.wins}-${team.optimum.losses}-${team.optimum.ties}`
                 : "—"}</td>
@@ -287,7 +363,7 @@ function renderDraftOrder() {
           ${[...playoffTeams].sort((a, b) => Number(b.rank) - Number(a.rank)).map(team => `
             <tr class="playoff-appendix-row">
               <td class="playoff-pick">TBD</td>
-              <td class="draft-team">${escapeHTML(team.name)}</td>
+              <td class="draft-team">${escapeHTML(team.name)}${draftMarker("z", eliminated.get(String(team.id)))}</td>
               <td colspan="2"><span class="playoff-determined">Determined by playoff finish</span></td>
             </tr>
           `).join("")}
