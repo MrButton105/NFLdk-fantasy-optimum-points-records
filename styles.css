@@ -534,3 +534,31 @@ footer p {
 .draft-marker:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .draft-marker-legend { margin: 8px 0; }
 .draft-marker-legend .draft-marker { margin-left: 0; cursor: default; text-decoration: none; }
+
+button.draft-marker {
+  font-family: inherit;
+  background: transparent;
+  border: 0;
+  padding: 5px 8px;
+  min-width: 28px;
+  min-height: 28px;
+  cursor: pointer;
+  touch-action: manipulation;
+  vertical-align: middle;
+}
+#draft-status-tooltip {
+  position: fixed;
+  z-index: 10000;
+  max-width: min(320px, calc(100vw - 16px));
+  width: max-content;
+  padding: 10px 13px;
+  background: #17212b;
+  color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+  font-size: .85rem;
+  line-height: 1.45;
+  white-space: normal;
+  pointer-events: none;
+}
+#draft-status-tooltip[hidden] { display: none; }
