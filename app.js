@@ -263,12 +263,53 @@ function getDraftStatus(fleaTeams, optimumById, latestWeek) {
 }
 
 function draftMarker(symbol, reason) {
-  return reason ? '<span class="draft-marker draft-marker-' + symbol +
-    '" tabindex="0" title="' + escapeHTML(reason) + '" aria-label="' +
-    escapeHTML(reason) + '">' + symbol + '</span>' : "";
+  return reason ? '<button type="button" class="draft-marker draft-marker-' + symbol +
+    '" data-draft-reason="' + escapeHTML(reason) + '" title="' + escapeHTML(reason) +
+    '" aria-label="' + escapeHTML(reason) + '" aria-expanded="false">' + symbol + '</button>' : "";
 }
 
+let activeDraftMarker = null;
+const draftTooltip = document.createElement("div");
+draftTooltip.id = "draft-status-tooltip";
+draftTooltip.setAttribute("role", "tooltip");
+draftTooltip.hidden = true;
+document.body.appendChild(draftTooltip);
+
+function closeDraftTooltip() {
+  if (activeDraftMarker) {
+    activeDraftMarker.setAttribute("aria-expanded", "false");
+    activeDraftMarker.removeAttribute("aria-describedby");
+  }
+  activeDraftMarker = null;
+  draftTooltip.hidden = true;
+}
+
+document.addEventListener("click", event => {
+  const marker = event.target.closest("button[data-draft-reason]");
+  if (!marker || marker === activeDraftMarker) {
+    closeDraftTooltip();
+    return;
+  }
+  closeDraftTooltip();
+  activeDraftMarker = marker;
+  draftTooltip.textContent = marker.dataset.draftReason;
+  draftTooltip.hidden = false;
+  marker.setAttribute("aria-expanded", "true");
+  marker.setAttribute("aria-describedby", draftTooltip.id);
+  const rect = marker.getBoundingClientRect();
+  const width = draftTooltip.offsetWidth;
+  const height = draftTooltip.offsetHeight;
+  draftTooltip.style.left = Math.max(8, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 8)) + "px";
+  draftTooltip.style.top = Math.max(8, rect.bottom + height + 8 <= window.innerHeight ? rect.bottom + 8 : rect.top - height - 8) + "px";
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeDraftTooltip();
+});
+window.addEventListener("resize", closeDraftTooltip);
+window.addEventListener("scroll", closeDraftTooltip, true);
+
 function renderDraftOrder() {
+  closeDraftTooltip();
   const leagueStandings = seasonData.fleaflickerStandings;
   const fleaTeams = leagueStandings?.teams;
   const latestAvailableWeek = Math.max(
