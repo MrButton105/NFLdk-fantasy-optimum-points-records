@@ -198,6 +198,11 @@ function renderMatchups(selectedWeek) {
 
 /* Conservative mathematical guarantees: unknown future scores/tiebreakers
    may go either way. Never mark a team based on projected rank alone. */
+function clinchedPickLabel(pick) {
+  const suffix = pick === 1 ? "st" : pick === 2 ? "nd" : pick === 3 ? "rd" : "th";
+  return "Clinched " + pick + suffix + " pick";
+}
+
 function getDraftStatus(fleaTeams, optimumById, latestWeek) {
   const eliminated = new Map(), clinched = new Map();
   if (fleaTeams.length !== 14 || optimumById.size !== 14 ||
@@ -215,8 +220,8 @@ function getDraftStatus(fleaTeams, optimumById, latestWeek) {
     bottom.sort((a,b) => optimumById.get(String(b.id)).optimumRank -
                         optimumById.get(String(a.id)).optimumRank);
     bottom.forEach((t,i) => {
-      eliminated.set(String(t.id), "Eliminated: finished #" + t.rank + " in the final Fleaflicker standings, outside the six playoff places.");
-      clinched.set(String(t.id), {pick:i+1, reason:"Clinched draft pick " + (i+1) + ": regular season complete; final non-playoff Optimum Points Record order."});
+      eliminated.set(String(t.id), "Eliminated from PO contention");
+      clinched.set(String(t.id), {pick:i+1, reason:clinchedPickLabel(i+1)});
     });
     return { eliminated, clinched };
   }
@@ -242,9 +247,7 @@ function getDraftStatus(fleaTeams, optimumById, latestWeek) {
   for (const team of fleaTeams) {
     const id = String(team.id);
     if (!possibleBottom.every(group => group.includes(team))) continue;
-    const ahead = fleaTeams.filter(t => t !== team && realMin(t) > realMax(team)).length;
-    eliminated.set(id, "Eliminated: even winning all " + remaining +
-      " remaining game(s), at least " + ahead + " teams finish with a strictly better Fleaflicker record.");
+    eliminated.set(id, "Eliminated from PO contention");
     const own = optimumById.get(id);
     let low = 8, high = 1;
     for (const group of possibleBottom) {
@@ -255,8 +258,7 @@ function getDraftStatus(fleaTeams, optimumById, latestWeek) {
       high = Math.max(high, maxPick);
     }
     if (low === high) clinched.set(id, {
-      pick:low, reason:"Clinched draft pick " + low +
-        ": every possible remaining record and unresolved tiebreaker leaves this team at pick " + low + "."
+      pick:low, reason:clinchedPickLabel(low)
     });
   }
   return { eliminated, clinched };
