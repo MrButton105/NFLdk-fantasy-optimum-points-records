@@ -516,3 +516,21 @@ footer p {
 .week-selector-bar select {
   min-width: 170px;
 }
+
+/* Mathematical draft status indicators; native tooltips remain visible
+   outside the horizontally scrolling table. */
+.draft-marker {
+  display: inline-block;
+  margin-left: .4em;
+  font-size: .85em;
+  font-weight: 800;
+  line-height: 1;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.draft-marker-x { color: #18794e; }
+.draft-marker-z { color: #b42318; }
+.draft-marker:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.draft-marker-legend { margin: 8px 0; }
+.draft-marker-legend .draft-marker { margin-left: 0; cursor: default; text-decoration: none; }
