@@ -1,4 +1,5 @@
 name: Update Optimum Points Data
+# Manual refresh requested: 2026-12-15 (refresh current regular-season week).
 
 on:
   schedule:
